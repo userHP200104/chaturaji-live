@@ -1,0 +1,13 @@
+{
+    "name": "chaturaji-live",
+    "version": "1.0.0",
+    "scripts": {
+        "install-all": "npm install && cd client && npm install && cd ../server && npm install",
+        "build": "cd client && npm run build && rm -rf ../server/public && mkdir -p ../server/public && cp -r dist/* ../server/public/",
+        "start": "cd server && node index.js",
+        "dev": "concurrently \"cd server && npm run dev\" \"cd client && npm run dev\""
+    },
+    "dependencies": {
+        "concurrently": "^8.2.0"
+    }
+}
